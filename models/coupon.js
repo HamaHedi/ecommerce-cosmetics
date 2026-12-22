@@ -39,6 +39,13 @@ const couponSchema = new mongoose.Schema(
 			type: Number,
 			default: 0,
 		},
+		// Restrict the coupon to specific products. Empty = whole cart.
+		products: [
+			{
+				type: mongoose.Schema.Types.ObjectId,
+				ref: 'Product',
+			},
+		],
 	},
 	{
 		timestamps: true,
